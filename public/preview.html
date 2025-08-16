@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slidev预览 - AI教育平台</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .preview-container {
+      display: flex;
+      height: calc(100vh - 120px);
+    }
+    .files-panel {
+      width: 300px;
+      padding: 20px;
+      background-color: #f5f5f5;
+      border-right: 1px solid #ddd;
+      overflow-y: auto;
+    }
+    .preview-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-actions {
+      padding: 10px 20px;
+      background-color: #f0f0f0;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .preview-frame {
+      flex: 1;
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+    .file-item {
+      padding: 10px;
+      margin-bottom: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .file-item:hover {
+      background-color: #e0e0e0;
+    }
+    .file-item.active {
+      background-color: #007bff;
+      color: white;
+    }
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      color: white;
+      font-size: 24px;
+    }
+    .loading-spinner {
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #007bff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin-right: 15px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Slidev AI教育平台</h1>
+      <nav>
+        <ul>
+          <li><a href="/">首页</a></li>
+          <li><a href="/slides">课件管理</a></li>
+          <li><a href="/demos">演示文件</a></li>
+          <li><a href="/preview" class="active">实时预览</a></li>
+          <li><a href="/about">关于</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h2>Slidev实时预览</h2>
+      <p>在此页面，您可以选择幻灯片文件进行实时预览和导出PDF。</p>
+      
+      <div class="preview-container">
+        <div class="files-panel">
+          <h3>可用幻灯片文件</h3>
+          <div id="file-list"></div>
+        </div>
+        
+        <div class="preview-panel">
+          <div class="preview-actions">
+            <div>
+              <span id="current-file">未选择文件</span>
+            </div>
+            <div>
+              <button id="refresh-btn" class="btn btn-secondary">刷新列表</button>
+              <button id="export-btn" class="btn btn-primary" disabled>导出PDF</button>
+            </div>
+          </div>
+          
+          <iframe id="preview-frame" class="preview-frame" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="loading" class="loading" style="display: none;">
+    <div class="loading-spinner"></div>
+    <div>处理中，请稍候...</div>
+  </div>
+
+  <script>
+    // 当前选中的文件名
+    let currentFilename = null;
+    
+    // 显示加载中
+    function showLoading() {
+      document.getElementById('loading').style.display = 'flex';
+    }
+    
+    // 隐藏加载中
+    function hideLoading() {
+      document.getElementById('loading').style.display = 'none';
+    }
+    
+    // 加载幻灯片文件列表
+    async function loadSlidesList() {
+      try {
+        const response = await fetch('/api/slides');
+        const slides = await response.json();
+        
+        const fileListElement = document.getElementById('file-list');
+        fileListElement.innerHTML = '';
+        
+        if (slides.length === 0) {
+          fileListElement.innerHTML = '<p>没有可用的幻灯片文件</p>';
+          return;
+        }
+        
+        slides.forEach(slide => {
+          const fileItem = document.createElement('div');
+          fileItem.className = 'file-item';
+          fileItem.textContent = slide.filename;
+          fileItem.dataset.filename = slide.filename;
+          
+          fileItem.addEventListener('click', () => selectFile(slide.filename));
+          
+          fileListElement.appendChild(fileItem);
+        });
+      } catch (error) {
+        console.error('加载幻灯片列表失败:', error);
+        alert('加载幻灯片列表失败，请刷新页面重试');
+      }
+    }
+    
+    // 选择文件进行预览
+    async function selectFile(filename) {
+      showLoading();
+      
+      // 更新UI
+      document.querySelectorAll('.file-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.dataset.filename === filename) {
+          item.classList.add('active');
+        }
+      });
+      
+      document.getElementById('current-file').textContent = filename;
+      document.getElementById('export-btn').disabled = false;
+      
+      try {
+        // 调用API切换Slidev预览
+        const response = await fetch('/api/switch-slidev', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ filename })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          // 更新预览框架的URL
+          const previewFrame = document.getElementById('preview-frame');
+          previewFrame.src = result.previewUrl;
+          
+          // 保存当前文件名
+          currentFilename = filename;
+        } else {
+          alert(`切换预览失败: ${result.error}`);
+        }
+      } catch (error) {
+        console.error('切换预览失败:', error);
+        alert('切换预览失败，请重试');
+      } finally {
+        hideLoading();
+      }
+    }
+    
+    // 导出PDF
+    async function exportPDF() {
+      if (!currentFilename) {
+        alert('请先选择一个幻灯片文件');
+        return;
+      }
+      
+      showLoading();
+      
+      try {
+        // 调用API导出当前预览的幻灯片为PDF
+        const response = await fetch('/api/export-current-pdf', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ filename: currentFilename })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          // 打开PDF下载链接
+          window.open(result.pdfUrl, '_blank');
+        } else {
+          alert(`导出PDF失败: ${result.error}`);
+        }
+      } catch (error) {
+        console.error('导出PDF失败:', error);
+        alert('导出PDF失败，请重试');
+      } finally {
+        hideLoading();
+      }
+    }
+    
+    // 从URL参数中获取文件名
+    function getFileFromUrl() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('file');
+    }
+    
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      // 加载幻灯片列表
+      loadSlidesList();
+      
+      // 绑定刷新按钮事件
+      document.getElementById('refresh-btn').addEventListener('click', loadSlidesList);
+      
+      // 绑定导出按钮事件
+      document.getElementById('export-btn').addEventListener('click', exportPDF);
+      
+      // 检查URL参数中是否有文件名，如果有则自动加载该文件
+      const fileFromUrl = getFileFromUrl();
+      if (fileFromUrl) {
+        // 等待文件列表加载完成后再选择文件
+        setTimeout(() => {
+          const fileItems = document.querySelectorAll('.file-item');
+          for (const item of fileItems) {
+            if (item.dataset.filename === fileFromUrl) {
+              item.click();
+              break;
+            }
+          }
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>

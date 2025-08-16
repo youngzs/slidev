@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slidev演示文件 - Slidev AI教育平台</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .demo-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 20px;
+    }
+    .demo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 12px 15px;
+    }
+    .pros {
+      color: #198754;
+    }
+    .cons {
+      color: #dc3545;
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #6610f2;
+    }
+    .method-card {
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    .method-card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="/">Slidev AI教育平台</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/demos">演示文件</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/slides">我的课件</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/preview">实时预览</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">关于平台</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主要内容 -->
+  <div class="container my-5">
+    <h1 class="text-center mb-5">Slidev演示文件</h1>
+    
+    <!-- 查看方式比较 -->
+    <section class="mb-5">
+      <h2 class="mb-4">查看方式比较</h2>
+      
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card method-card">
+            <div class="card-body text-center">
+              <div class="feature-icon">
+                <i class="bi bi-play-circle"></i>
+              </div>
+              <h3 class="card-title">在线运行</h3>
+              <p class="card-text text-muted">推荐用于交互式演示</p>
+              <hr>
+              <div class="text-start">
+                <h5 class="pros">优点:</h5>
+                <ul>
+                  <li>支持所有Slidev的交互功能</li>
+                  <li>可以使用演示者模式</li>
+                  <li>可以实时编辑内容</li>
+                  <li>支持动画和过渡效果</li>
+                </ul>
+                <h5 class="cons">缺点:</h5>
+                <ul>
+                  <li>需要启动服务器</li>
+                  <li>需要浏览器支持</li>
+                  <li>不便于分享给没有环境的用户</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+          <div class="card method-card">
+            <div class="card-body text-center">
+              <div class="feature-icon">
+                <i class="bi bi-file-pdf"></i>
+              </div>
+              <h3 class="card-title">导出为PDF</h3>
+              <p class="card-text text-muted">推荐用于分享和打印</p>
+              <hr>
+              <div class="text-start">
+                <h5 class="pros">优点:</h5>
+                <ul>
+                  <li>不需要服务器即可查看</li>
+                  <li>便于分享和存档</li>
+                  <li>适合打印</li>
+                  <li>几乎所有设备都能查看</li>
+                </ul>
+                <h5 class="cons">缺点:</h5>
+                <ul>
+                  <li>失去交互性功能</li>
+                  <li>动画效果无法展示</li>
+                  <li>无法编辑内容</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 可用演示文件 -->
+    <section>
+      <h2 class="mb-4">可用演示文件</h2>
+      
+      <div class="row">
+        <!-- JavaScript演示 -->
+        <div class="col-md-4">
+          <div class="card demo-card">
+            <div class="card-body">
+              <h3 class="card-title">JavaScript基础教程</h3>
+              <p class="card-text">面向初学者的JavaScript编程入门，涵盖基本语法、函数、DOM操作和现代JavaScript特性。</p>
+              <div class="d-flex justify-content-between mt-4">
+                <a href="/slidev/demo-javascript" class="btn btn-primary">在线查看</a>
+                <a href="/api/export-pdf/demo-javascript" class="btn btn-outline-secondary">下载PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Python演示 -->
+        <div class="col-md-4">
+          <div class="card demo-card">
+            <div class="card-body">
+              <h3 class="card-title">Python基础教程</h3>
+              <p class="card-text">Python编程入门指南，包括基本语法、数据结构、函数、文件操作和面向对象编程。</p>
+              <div class="d-flex justify-content-between mt-4">
+                <a href="/slidev/demo-python" class="btn btn-primary">在线查看</a>
+                <a href="/api/export-pdf/demo-python" class="btn btn-outline-secondary">下载PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 数据科学演示 -->
+        <div class="col-md-4">
+          <div class="card demo-card">
+            <div class="card-body">
+              <h3 class="card-title">数据科学入门</h3>
+              <p class="card-text">探索数据科学的艺术与科学，包括数据分析、可视化、机器学习和深度学习基础。</p>
+              <div class="d-flex justify-content-between mt-4">
+                <a href="/slidev/demo-data-science" class="btn btn-primary">在线查看</a>
+                <a href="/api/export-pdf/demo-data-science" class="btn btn-outline-secondary">下载PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 使用说明 -->
+    <section class="mt-5">
+      <h2 class="mb-4">使用说明</h2>
+      
+      <div class="card">
+        <div class="card-body">
+          <h4>快速启动演示文件查看器</h4>
+          <p>在终端中运行以下命令，然后在浏览器中打开 <code>http://localhost:3000</code>：</p>
+          <div class="bg-light p-3 rounded">
+            <code>npm run demos</code>
+          </div>
+          
+          <h4 class="mt-4">在线查看演示</h4>
+          <p>点击上方演示文件卡片中的"在线查看"按钮，或者手动运行以下命令：</p>
+          <div class="bg-light p-3 rounded">
+            <code>npx slidev slides/demo-文件名.md</code>
+          </div>
+          <p class="mt-2">然后在浏览器中打开：<code>http://localhost:3030</code></p>
+          
+          <h4 class="mt-4">导出为PDF</h4>
+          <p>点击上方演示文件卡片中的"下载PDF"按钮，或者手动运行以下命令：</p>
+          <div class="bg-light p-3 rounded">
+            <code>npx slidev export slides/demo-文件名.md</code>
+          </div>
+          <p class="mt-2">在<code>exports</code>目录下查看生成的PDF文件</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 选择建议 -->
+    <section class="mt-5">
+      <h2 class="mb-4">选择建议</h2>
+      
+      <div class="table-responsive">
+        <table class="table table-bordered comparison-table">
+          <thead class="table-light">
+            <tr>
+              <th>使用场景</th>
+              <th>推荐方式</th>
+              <th>原因</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>教学演示</td>
+              <td>在线运行</td>
+              <td>可以充分利用Slidev的交互功能和演示者模式</td>
+            </tr>
+            <tr>
+              <td>分享给学生</td>
+              <td>导出为PDF</td>
+              <td>方便学生在任何设备上查看和打印</td>
+            </tr>
+            <tr>
+              <td>远程教学</td>
+              <td>在线运行</td>
+              <td>结合屏幕共享，提供最佳的演示体验</td>
+            </tr>
+            <tr>
+              <td>课后复习</td>
+              <td>导出为PDF</td>
+              <td>便于学生下载和离线查看</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p>© 2023 Slidev AI教育平台 | 基于 Slidev 和 AI 技术构建</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 这里可以添加任何需要的JavaScript代码
+  </script>
+</body>
+</html>

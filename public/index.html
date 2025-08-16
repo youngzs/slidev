@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slidev AI 教育平台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="/">Slidev AI 教育平台</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/demos">演示文件</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/slides">我的课件</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/preview">实时预览</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">关于平台</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-8 offset-md-2">
+        <div class="card shadow-lg">
+          <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">AI 课件生成器</h2>
+          </div>
+          <div class="card-body">
+            <form id="slideForm">
+              <div class="mb-3">
+                <label for="topic" class="form-label">课程主题</label>
+                <input type="text" class="form-control" id="topic" placeholder="例如：计算机网络基础、高等数学微积分、市场营销策略" required>
+              </div>
+              
+              <div class="mb-3">
+                <label for="studentLevel" class="form-label">学生水平</label>
+                <select class="form-select" id="studentLevel" required>
+                  <option value="" selected disabled>请选择学生水平</option>
+                  <option value="freshman">大一新生</option>
+                  <option value="sophomore">大二学生</option>
+                  <option value="junior">大三学生</option>
+                  <option value="senior">大四学生</option>
+                  <option value="graduate">研究生</option>
+                  <option value="custom">自定义</option>
+                </select>
+                <div id="customLevelContainer" class="mt-2 d-none">
+                  <input type="text" class="form-control" id="customLevel" placeholder="请描述学生的具体水平和背景">
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="courseRequirements" class="form-label">课程要求</label>
+                <textarea class="form-control" id="courseRequirements" rows="4" placeholder="请描述课程的具体要求、教学目标、重点内容等" required></textarea>
+              </div>
+              
+              <div class="mb-3">
+                <label class="form-label">选择AI模型</label>
+                <div class="d-flex flex-wrap gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="modelType" id="modelOpenAI" value="openai" checked>
+                    <label class="form-check-label" for="modelOpenAI">OpenAI GPT</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="modelType" id="modelClaude" value="claude">
+                    <label class="form-check-label" for="modelClaude">Claude</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="modelType" id="modelWenxin" value="wenxin">
+                    <label class="form-check-label" for="modelWenxin">文心一言</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="modelType" id="modelSpark" value="spark">
+                    <label class="form-check-label" for="modelSpark">讯飞星火</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="modelType" id="modelQianwen" value="qianwen">
+                    <label class="form-check-label" for="modelQianwen">通义千问</label>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg" id="generateBtn">生成课件</button>
+              </div>
+            </form>
+            
+            <div id="loadingIndicator" class="text-center my-4 d-none">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">加载中...</span>
+              </div>
+              <p class="mt-2">正在生成课件，这可能需要1-2分钟...</p>
+            </div>
+            
+            <div id="resultContainer" class="mt-4 d-none">
+              <div class="alert alert-success">
+                <h4>课件生成成功！</h4>
+                <p>您可以通过以下方式查看和使用生成的课件：</p>
+              </div>
+              
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a href="#" id="viewSlideLink" class="btn btn-primary" target="_blank">在线查看</a>
+                <a href="#" id="downloadPdfLink" class="btn btn-secondary">下载PDF</a>
+                <a href="#" id="editSlideLink" class="btn btn-outline-primary">编辑内容</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-light py-4 mt-5">
+    <div class="container text-center">
+      <p>© 2024 Slidev AI 教育平台 | 基于 <a href="https://sli.dev" target="_blank">Slidev</a> 构建</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

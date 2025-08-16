@@ -1,0 +1,26 @@
+{
+  "name": "slidev-ai-edu",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "export": "slidev export",
+    "export-pdf": "slidev export --pdf",
+    "start": "node start.js",
+    "server": "node server/index.js",
+    "demos": "node view-demos.js"
+  },
+  "dependencies": {
+    "@slidev/cli": "^0.46.1",
+    "@slidev/theme-default": "^0.21.2",
+    "@slidev/theme-seriph": "^0.21.3",
+    "axios": "^1.6.2",
+    "express": "^4.18.2",
+    "openai": "^4.20.1",
+    "vue": "^3.3.9"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.40.1"
+  }
+}

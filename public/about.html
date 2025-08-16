@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于平台 - Slidev AI 教育平台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="/">Slidev AI 教育平台</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/demos">演示文件</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/slides">我的课件</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/preview">实时预览</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/about">关于平台</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2">
+        <h1 class="mb-4">关于 Slidev AI 教育平台</h1>
+        
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h2>项目简介</h2>
+            <p>Slidev AI 教育平台是一个结合大模型与Slidev的自动化课件生成系统，专为大学教师和学生设计。该平台允许用户输入课程需求和学生能力特点，自动生成个性化的教学幻灯片，并支持PDF导出和在线查看。</p>
+            
+            <p>我们的目标是通过AI技术，帮助教师高效创建高质量课件，同时为学生提供个性化的学习材料，提升教学和学习体验。</p>
+          </div>
+        </div>
+        
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h2>核心功能</h2>
+            <div class="row mt-4">
+              <div class="col-md-6 mb-4">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#0d6efd" class="bi bi-robot" viewBox="0 0 16 16">
+                      <path d="M6 12.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5ZM3 8.062C3 6.76 4.235 5.765 5.53 5.886a26.58 26.58 0 0 0 4.94 0C11.765 5.765 13 6.76 13 8.062v1.157a.933.933 0 0 1-.765.935c-.845.147-2.34.346-4.235.346-1.895 0-3.39-.2-4.235-.346A.933.933 0 0 1 3 9.219V8.062Zm4.542-.827a.25.25 0 0 0-.217.068l-.92.9a24.767 24.767 0 0 1-1.871-.183.25.25 0 0 0-.068.495c.55.076 1.232.149 2.02.193a.25.25 0 0 0 .189-.071l.754-.736.847 1.71a.25.25 0 0 0 .404.062l.932-.97a25.286 25.286 0 0 0 1.922-.188.25.25 0 0 0-.068-.495c-.538.074-1.207.145-1.98.189a.25.25 0 0 0-.166.076l-.754.785-.842-1.7a.25.25 0 0 0-.182-.135Z"/>
+                      <path d="M8.5 1.866a1 1 0 1 0-1 0V3h-2A4.5 4.5 0 0 0 1 7.5V8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1v-.5A4.5 4.5 0 0 0 10.5 3h-2V1.866ZM14 7.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5A3.5 3.5 0 0 1 5.5 4h5A3.5 3.5 0 0 1 14 7.5Z"/>
+                    </svg>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h5>AI驱动课件生成</h5>
+                    <p>利用GPT-5、Claude 4.1等先进大模型自动生成Slidev格式的Markdown课件</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-4">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#0d6efd" class="bi bi-person-gear" viewBox="0 0 16 16">
+                      <path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm.256 7a4.474 4.474 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10c.26 0 .507.009.74.025.226-.341.496-.65.804-.918C9.077 9.038 8.564 9 8 9c-5 0-6 3-6 4s1 1 1 1h5.256Zm3.63-4.54c.18-.613 1.048-.613 1.229 0l.043.148a.64.64 0 0 0 .921.382l.136-.074c.561-.306 1.175.308.87.869l-.075.136a.64.64 0 0 0 .382.92l.149.045c.612.18.612 1.048 0 1.229l-.15.043a.64.64 0 0 0-.38.921l.074.136c.305.561-.309 1.175-.87.87l-.136-.075a.64.64 0 0 0-.92.382l-.045.149c-.18.612-1.048.612-1.229 0l-.043-.15a.64.64 0 0 0-.921-.38l-.136.074c-.561.305-1.175-.309-.87-.87l.075-.136a.64.64 0 0 0-.382-.92l-.148-.045c-.613-.18-.613-1.048 0-1.229l.148-.043a.64.64 0 0 0 .382-.921l-.074-.136c-.306-.561.308-1.175.869-.87l.136.075a.64.64 0 0 0 .92-.382l.045-.148ZM14 12.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z"/>
+                    </svg>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h5>个性化定制</h5>
+                    <p>根据学生能力和课程需求定制课件内容和难度</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-4">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#0d6efd" class="bi bi-file-earmark-pdf" viewBox="0 0 16 16">
+                      <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z"/>
+                      <path d="M4.603 14.087a.81.81 0 0 1-.438-.42c-.195-.388-.13-.776.08-1.102.198-.307.526-.568.897-.787a7.68 7.68 0 0 1 1.482-.645 19.697 19.697 0 0 0 1.062-2.227 7.269 7.269 0 0 1-.43-1.295c-.086-.4-.119-.796-.046-1.136.075-.354.274-.672.65-.823.192-.077.4-.12.602-.077a.7.7 0 0 1 .477.365c.088.164.12.356.127.538.007.188-.012.396-.047.614-.084.51-.27 1.134-.52 1.794a10.954 10.954 0 0 0 .98 1.686 5.753 5.753 0 0 1 1.334.05c.364.066.734.195.96.465.12.144.193.32.2.518.007.192-.047.382-.138.563a1.04 1.04 0 0 1-.354.416.856.856 0 0 1-.51.138c-.331-.014-.654-.196-.933-.417a5.712 5.712 0 0 1-.911-.95 11.651 11.651 0 0 0-1.997.406 11.307 11.307 0 0 1-1.02 1.51c-.292.35-.609.656-.927.787a.793.793 0 0 1-.58.029zm1.379-1.901c-.166.076-.32.156-.459.238-.328.194-.541.383-.647.547-.094.145-.096.25-.04.361.01.022.02.036.026.044a.266.266 0 0 0 .035-.012c.137-.056.355-.235.635-.572a8.18 8.18 0 0 0 .45-.606zm1.64-1.33a12.71 12.71 0 0 1 1.01-.193 11.744 11.744 0 0 1-.51-.858 20.801 20.801 0 0 1-.5 1.05zm2.446.45c.15.163.296.3.435.41.24.19.407.253.498.256a.107.107 0 0 0 .07-.015.307.307 0 0 0 .094-.125.436.436 0 0 0 .059-.2.095.095 0 0 0-.026-.063c-.052-.062-.2-.152-.518-.209a3.876 3.876 0 0 0-.612-.053zM8.078 7.8a6.7 6.7 0 0 0 .2-.828c.031-.188.043-.343.038-.465a.613.613 0 0 0-.032-.198.517.517 0 0 0-.145.04c-.087.035-.158.106-.196.283-.04.192-.03.469.046.822.024.111.054.227.09.346z"/>
+                    </svg>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h5>多格式导出</h5>
+                    <p>支持在线查看和PDF导出，方便分享和打印</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-4">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#0d6efd" class="bi bi-globe" viewBox="0 0 16 16">
+                      <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm7.5-6.923c-.67.204-1.335.82-1.887 1.855A7.97 7.97 0 0 0 5.145 4H7.5V1.077zM4.09 4a9.267 9.267 0 0 1 .64-1.539 6.7 6.7 0 0 1 .597-.933A7.025 7.025 0 0 0 2.255 4H4.09zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a6.958 6.958 0 0 0-.656 2.5h2.49zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5H4.847zM8.5 5v2.5h2.99a12.495 12.495 0 0 0-.337-2.5H8.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5H4.51zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5H8.5zM5.145 12c.138.386.295.744.468 1.068.552 1.035 1.218 1.65 1.887 1.855V12H5.145zm.182 2.472a6.696 6.696 0 0 1-.597-.933A9.268 9.268 0 0 1 4.09 12H2.255a7.024 7.024 0 0 0 3.072 2.472zM3.82 11a13.652 13.652 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5H3.82zm6.853 3.472A7.024 7.024 0 0 0 13.745 12H11.91a9.27 9.27 0 0 1-.64 1.539 6.688 6.688 0 0 1-.597.933zM8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855.173-.324.33-.682.468-1.068H8.5zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.65 13.65 0 0 1-.312 2.5zm2.802-3.5a6.959 6.959 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5h2.49zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7.024 7.024 0 0 0-3.072-2.472c.218.284.418.598.597.933zM10.855 4a7.966 7.966 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4h2.355z"/>
+                    </svg>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h5>多模型支持</h5>
+                    <p>支持OpenAI、Claude以及国内主流大模型，满足不同用户需求</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h2>商业模式</h2>
+            <p>本平台采用订阅制收费模式，主要针对以下用户群体：</p>
+            
+            <div class="row mt-4">
+              <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h4>高校教师</h4>
+                    <ul>
+                      <li>自动生成符合教学大纲的课件</li>
+                      <li>节省备课时间，提高教学质量</li>
+                      <li>根据学生反馈快速调整课件内容</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h4>大学生</h4>
+                    <ul>
+                      <li>根据个人学习能力生成定制化学习材料</li>
+                      <li>提高学习效率和理解深度</li>
+                      <li>生成符合个人学习风格的复习资料</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <h3 class="mt-4">收费方案</h3>
+            <div class="row mt-3">
+              <div class="col-md-4 mb-4">
+                <div class="card h-100 border-primary">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">基础版</h4>
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title pricing-card-title">¥39<small class="text-muted fw-light">/月</small></h5>
+                    <ul class="list-unstyled mt-3 mb-4">
+                      <li>每月限量生成10份课件</li>
+                      <li>基础模型支持（GPT-4）</li>
+                      <li>PDF导出功能</li>
+                      <li>基础编辑功能</li>
+                    </ul>
+                    <button type="button" class="w-100 btn btn-lg btn-outline-primary">开始试用</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-4 mb-4">
+                <div class="card h-100 border-primary">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">专业版</h4>
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title pricing-card-title">¥99<small class="text-muted fw-light">/月</small></h5>
+                    <ul class="list-unstyled mt-3 mb-4">
+                      <li>无限生成课件</li>
+                      <li>全部模型支持（含GPT-5、Claude 4.1）</li>
+                      <li>高级定制选项</li>
+                      <li>课件模板库</li>
+                    </ul>
+                    <button type="button" class="w-100 btn btn-lg btn-primary">立即订阅</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-4 mb-4">
+                <div class="card h-100 border-primary">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">机构版</h4>
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title pricing-card-title">¥299<small class="text-muted fw-light">/月</small></h5>
+                    <ul class="list-unstyled mt-3 mb-4">
+                      <li>多用户账号（最多10个）</li>
+                      <li>API集成</li>
+                      <li>数据分析和报告</li>
+                      <li>专属客户支持</li>
+                    </ul>
+                    <button type="button" class="w-100 btn btn-lg btn-outline-primary">联系我们</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <p class="mt-3">收费主要用于覆盖大模型API调用成本和平台维护费用。我们承诺提供高质量的服务和持续的功能更新。</p>
+          </div>
+        </div>
+        
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h2>联系我们</h2>
+            <p>如果您对Slidev AI教育平台有任何疑问或建议，欢迎通过以下方式联系我们：</p>
+            <ul>
+              <li>邮箱：contact@slidev-ai-edu.com</li>
+              <li>微信公众号：SlidevAI教育</li>
+              <li>客服热线：400-123-4567</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-light py-4 mt-5">
+    <div class="container text-center">
+      <p>© 2024 Slidev AI 教育平台 | 基于 <a href="https://sli.dev" target="_blank">Slidev</a> 构建</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
